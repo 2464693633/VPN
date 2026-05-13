@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ProxyManager.App/ProxyManager.App.csproj" />
+    <Project Path="src/ProxyManager.Core/ProxyManager.Core.csproj" />
+    <Project Path="src/ProxyManager.Modules.Dashboard/ProxyManager.Modules.Dashboard.csproj" />
+    <Project Path="src/ProxyManager.Modules.Proxies/ProxyManager.Modules.Proxies.csproj" />
+    <Project Path="src/ProxyManager.Modules.Rules/ProxyManager.Modules.Rules.csproj" />
+    <Project Path="src/ProxyManager.Modules.Settings/ProxyManager.Modules.Settings.csproj" />
+    <Project Path="src/ProxyManager.SingBoxClient/ProxyManager.SingBoxClient.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ProxyManager.Core.Tests/ProxyManager.Core.Tests.csproj" />
+  </Folder>
+</Solution>

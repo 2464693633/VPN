@@ -1,0 +1,281 @@
+﻿<UserControl x:Class="ProxyManager.Modules.Dashboard.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:prism="http://prismlibrary.com/"
+             prism:ViewModelLocator.AutoWireViewModel="True"
+             ui:Design.Background="{StaticResource AppBackgroundBrush}"
+             ui:Design.Foreground="{StaticResource AppTextBrush}"
+             Foreground="{StaticResource AppTextBrush}">
+    <StackPanel>
+        <!-- 页头：标题 + 操作按钮 -->
+        <Grid Margin="0,0,0,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="仪表盘" Style="{StaticResource PageTitleStyle}"/>
+                <TextBlock Text="{Binding SetupHint, Mode=OneWay}"
+                           Style="{StaticResource MutedTextStyle}"
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <!-- 启动 -->
+                <ui:Button Command="{Binding StartCommand}"
+                           Appearance="Primary"
+                           Icon="{ui:SymbolIcon Play24}"
+                           Content="启动"
+                           Margin="0,0,8,0"
+                           AutomationProperties.Name="启动代理核心"/>
+                <!-- 停止 -->
+                <ui:Button Command="{Binding StopCommand}"
+                           Appearance="Secondary"
+                           Icon="{ui:SymbolIcon Stop24}"
+                           Content="停止"
+                           Margin="0,0,8,0"
+                           AutomationProperties.Name="停止代理核心"/>
+                <!-- 重启 -->
+                <ui:Button Command="{Binding RestartCommand}"
+                           Appearance="Secondary"
+                           Icon="{ui:SymbolIcon ArrowCounterclockwise24}"
+                           Content="重启"
+                           AutomationProperties.Name="重启代理核心"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- 状态卡片行 -->
+        <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.7*"/>
+                <ColumnDefinition Width="0.82*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 代理核心状态卡片 -->
+            <ui:Card MinHeight="158" Margin="0,0,16,0" Padding="16">
+                <StackPanel>
+                    <!-- 状态胶囊 -->
+                    <Border Background="{StaticResource AppSurfaceBrush}"
+                            CornerRadius="8"
+                            Padding="8,4"
+                            HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="8" Height="8"
+                                     Fill="{StaticResource AppAccentBrush}"
+                                     VerticalAlignment="Center"
+                                     Margin="0,0,8,0"/>
+                            <TextBlock Text="{Binding StatusText, Mode=OneWay}"
+                                       Foreground="{StaticResource AppPrimaryBrush}"
+                                       FontWeight="SemiBold"
+                                       FontSize="12"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="代理核心"
+                               FontSize="24"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource AppTextBrush}"
+                               Margin="0,8,0,0"/>
+                    <TextBlock Text="{Binding SetupStatusMessage, Mode=OneWay}"
+                               Style="{StaticResource MutedTextStyle}"
+                               Margin="0,4,0,0"/>
+
+                    <!-- 上传/下载速率 -->
+                    <UniformGrid Columns="2" Margin="0,16,0,0">
+                        <Border Background="#F8FBFF"
+                                BorderBrush="{StaticResource CardBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="12"
+                                Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="上传" Style="{StaticResource TinyLabelStyle}"/>
+                                <TextBlock Foreground="{StaticResource AppTextBrush}"
+                                           FontSize="19"
+                                           FontWeight="SemiBold"
+                                           Margin="0,4,0,0">
+                                    <Run Text="{Binding Up, Mode=OneWay}"/>
+                                    <Run Text=" B/s"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#F8FBFF"
+                                BorderBrush="{StaticResource CardBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="12"
+                                Margin="8,0,0,0">
+                            <StackPanel>
+                                <TextBlock Text="下载" Style="{StaticResource TinyLabelStyle}"/>
+                                <TextBlock Foreground="{StaticResource AppTextBrush}"
+                                           FontSize="19"
+                                           FontWeight="SemiBold"
+                                           Margin="0,4,0,0">
+                                    <Run Text="{Binding Down, Mode=OneWay}"/>
+                                    <Run Text=" B/s"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                </StackPanel>
+            </ui:Card>
+
+            <!-- 右侧两个小卡片 -->
+            <UniformGrid Grid.Column="1" Columns="1" Rows="2">
+                <!-- 活跃连接 -->
+                <ui:Card Padding="16" Margin="0,0,0,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <!-- 图标容器：用 DynamicResource 替代硬编码 #EEF7FF -->
+                        <Border Width="36" Height="36"
+                                CornerRadius="8"
+                                Background="{StaticResource AppSurfaceBrush}">
+                            <ui:SymbolIcon Symbol="PlugConnected24"
+                                           FontSize="16"
+                                           Foreground="{StaticResource AppPrimaryBrush}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="活跃连接" Style="{StaticResource MutedTextStyle}"/>
+                            <TextBlock Text="{Binding ConnectionStatusMessage, Mode=OneWay}"
+                                       Foreground="{StaticResource AppTextBrush}"
+                                       FontSize="13"
+                                       TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="2"
+                                   Text="{Binding ActiveConnectionCount, Mode=OneWay}"
+                                   FontSize="24"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource AppTextBrush}"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                </ui:Card>
+
+                <!-- 启动条件 -->
+                <ui:Card Padding="16" Margin="0,8,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <!-- 图标容器：用 DynamicResource 替代硬编码 #ECFDF5 -->
+                        <Border Width="36" Height="36"
+                                CornerRadius="8"
+                                Background="#ECFDF5">
+                            <ui:SymbolIcon Symbol="ArrowRouting24"
+                                           FontSize="16"
+                                           Foreground="{StaticResource AppSuccessBrush}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="启动条件" Style="{StaticResource MutedTextStyle}"/>
+                            <TextBlock Text="{Binding SetupStatusMessage, Mode=OneWay}"
+                                       Foreground="{StaticResource AppTextBrush}"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Grid>
+                </ui:Card>
+            </UniformGrid>
+        </Grid>
+
+        <!-- 应用连接表格卡片 -->
+        <ui:Card Margin="0,0,0,16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="520"/>
+                </Grid.RowDefinitions>
+                <!-- 卡片头 -->
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="应用连接" Style="{StaticResource SectionTitleStyle}"/>
+                        <TextBlock Text="按已产生流量排序，便于快速确认代理命中情况。"
+                                   Style="{StaticResource MutedTextStyle}"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <!-- 连接数胶囊 -->
+                    <Border Grid.Column="1"
+                            Background="{StaticResource AppSurfaceBrush}"
+                            CornerRadius="8"
+                            Padding="8,4"
+                            VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Wifi124"
+                                           FontSize="14"
+                                           Foreground="{StaticResource AppPrimaryBrush}"
+                                           Margin="0,0,6,0"/>
+                            <TextBlock Text="{Binding ActiveConnectionCount, Mode=OneWay}"
+                                       Foreground="{StaticResource AppPrimaryBrush}"
+                                       FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <DataGrid Grid.Row="1"
+                          AutoGenerateColumns="False"
+                          ItemsSource="{Binding ActiveConnections, Mode=OneWay}"
+                          IsReadOnly="True"
+                          VirtualizingStackPanel.IsVirtualizing="True"
+                          VirtualizingStackPanel.VirtualizationMode="Recycling">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="应用" Binding="{Binding ProcessName, Mode=OneWay}" Width="180"/>
+                        <DataGridTextColumn Header="目标地址" Binding="{Binding Destination, Mode=OneWay}" Width="2.2*"/>
+                        <DataGridTextColumn Header="路由" Binding="{Binding Route, Mode=OneWay}" Width="1.1*"/>
+                        <DataGridTextColumn Header="状态" Binding="{Binding Status, Mode=OneWay}" Width="110"/>
+                        <DataGridTextColumn Header="上传" Binding="{Binding Upload, Mode=OneWay}" Width="110"/>
+                        <DataGridTextColumn Header="下载" Binding="{Binding Download, Mode=OneWay}" Width="110"/>
+                        <DataGridTextColumn Header="时间" Binding="{Binding StartedAt, Mode=OneWay}" Width="90"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </ui:Card>
+
+        <!-- 日志卡片 -->
+        <ui:Card Margin="0,0,0,24">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="220"/>
+                </Grid.RowDefinitions>
+                <StackPanel Margin="0,0,0,16">
+                    <TextBlock Text="最近日志" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock Text="核心启动、连接监控和代理错误会显示在这里。"
+                               Style="{StaticResource MutedTextStyle}"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+                <!-- 日志列表：开启虚拟化，替换硬编码背景色 -->
+                <ListBox Grid.Row="1"
+                         ItemsSource="{Binding Logs, Mode=OneWay}"
+                         BorderThickness="0"
+                         Background="#F8FBFF"
+                         Padding="8"
+                         VirtualizingStackPanel.IsVirtualizing="True"
+                         VirtualizingStackPanel.VirtualizationMode="Recycling"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="#E3EBF5"
+                                    BorderThickness="0,0,0,1"
+                                    Padding="0,8">
+                                <TextBlock Text="{Binding Mode=OneWay}"
+                                           Foreground="{StaticResource AppTextBrush}"
+                                           FontSize="12"
+                                           TextWrapping="Wrap"/>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </ui:Card>
+    </StackPanel>
+</UserControl>

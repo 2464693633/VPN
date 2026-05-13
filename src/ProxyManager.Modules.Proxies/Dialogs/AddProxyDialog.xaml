@@ -1,0 +1,17 @@
+﻿<UserControl x:Class="ProxyManager.Modules.Proxies.Dialogs.AddProxyDialog"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             ui:Design.Background="{StaticResource AppBackgroundBrush}"
+             ui:Design.Foreground="{StaticResource AppTextBrush}"
+             Foreground="{StaticResource AppTextBrush}">
+    <StackPanel Margin="16">
+        <TextBlock Text="添加代理"
+                   FontSize="18"
+                   FontWeight="SemiBold"
+                   Foreground="{StaticResource AppTextBrush}"/>
+        <ui:TextBox Text="{Binding ProxyText, UpdateSourceTrigger=PropertyChanged}"
+                    PlaceholderText="输入代理地址"
+                    Margin="0,12,0,0"/>
+    </StackPanel>
+</UserControl>

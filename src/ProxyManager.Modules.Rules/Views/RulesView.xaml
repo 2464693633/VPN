@@ -1,0 +1,166 @@
+﻿<UserControl x:Class="ProxyManager.Modules.Rules.Views.RulesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:prism="http://prismlibrary.com/"
+             prism:ViewModelLocator.AutoWireViewModel="True"
+             ui:Design.Background="{StaticResource AppBackgroundBrush}"
+             ui:Design.Foreground="{StaticResource AppTextBrush}"
+             Foreground="{StaticResource AppTextBrush}">
+    <StackPanel>
+        <!-- 页头 -->
+        <Grid Margin="0,0,0,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="代理应用" Style="{StaticResource PageTitleStyle}"/>
+                <TextBlock Text="规则模式下，列表中的应用会走默认代理；其他应用直连。"
+                           Style="{StaticResource MutedTextStyle}"
+                           Margin="0,4,0,0"/>
+                <TextBlock Text="{Binding SaveMessage, Mode=OneWay}"
+                           Style="{StaticResource MutedTextStyle}"
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <ui:Button Content="刷新进程"
+                           Command="{Binding RefreshProcessesCommand}"
+                           Appearance="Secondary"
+                           Icon="{ui:SymbolIcon ArrowCounterclockwise24}"
+                           Margin="0,0,8,0"
+                           AutomationProperties.Name="刷新运行中的进程列表"/>
+                <ui:Button Content="保存"
+                           Command="{Binding SaveCommand}"
+                           Appearance="Primary"
+                           Icon="{ui:SymbolIcon Save24}"
+                           AutomationProperties.Name="保存规则配置"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- 添加规则卡片 -->
+        <ui:Card Margin="0,0,0,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="360"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="24"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 左：添加运行中进程 -->
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="添加正在运行的应用" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock Text="选择进程后加入列表即可，不需要配置动作。"
+                               Style="{StaticResource MutedTextStyle}"
+                               Margin="0,4,0,16"/>
+                    <ComboBox ItemsSource="{Binding RunningProcesses, Mode=OneWay}"
+                              SelectedItem="{Binding SelectedProcess}"/>
+                </StackPanel>
+
+                <ui:Button Grid.Column="1"
+                           Content="添加为走代理应用"
+                           Command="{Binding AddRuleCommand}"
+                           Appearance="Primary"
+                           Icon="{ui:SymbolIcon Add24}"
+                           VerticalAlignment="Bottom"
+                           Margin="16,0,0,0"
+                           AutomationProperties.Name="将选中进程添加为代理规则"/>
+
+                <!-- 分隔线 -->
+                <Separator Grid.Column="2" Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="0"/>
+
+                <!-- 右：添加目录规则 -->
+                <StackPanel Grid.Column="3">
+                    <TextBlock Text="添加整个应用目录" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock Text="普通目录规则会让目录下程序走代理；纯净目录会阻断未单独允许的同目录程序。"
+                               Style="{StaticResource MutedTextStyle}"
+                               Margin="0,4,0,16"/>
+                    <ui:TextBox Text="{Binding DirectoryPath, UpdateSourceTrigger=PropertyChanged}"
+                                IsReadOnly="True"
+                                PlaceholderText="点击右侧按钮选择目录"
+                                Icon="{ui:SymbolIcon Folder24}"/>
+                    <!-- ToggleSwitch 替代 CheckBox，开/关语义更明确 -->
+                    <ui:ToggleSwitch Content="启用纯净目录"
+                                     IsChecked="{Binding DirectoryCleanMode}"
+                                     Margin="0,12,0,0"
+                                     AutomationProperties.Name="启用纯净目录模式"/>
+                </StackPanel>
+
+                <ui:Button Grid.Column="4"
+                           Content="选择并添加目录"
+                           Command="{Binding AddDirectoryRuleCommand}"
+                           Appearance="Secondary"
+                           Icon="{ui:SymbolIcon FolderAdd24}"
+                           VerticalAlignment="Bottom"
+                           Margin="16,0,0,0"
+                           AutomationProperties.Name="选择目录并添加为规则"/>
+            </Grid>
+        </ui:Card>
+
+        <!-- 规则列表卡片 -->
+        <ui:Card Margin="0,0,0,24">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="360"/>
+                </Grid.RowDefinitions>
+
+                <!-- 列表头 -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="走代理应用列表" Style="{StaticResource SectionTitleStyle}"/>
+                        <TextBlock Text="顺序越靠前，匹配优先级越高。"
+                                   Style="{StaticResource MutedTextStyle}"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <ui:Button Content="上移"
+                                   Command="{Binding MoveUpCommand}"
+                                   Appearance="Secondary"
+                                   Icon="{ui:SymbolIcon ArrowUp24}"
+                                   Margin="0,0,8,0"
+                                   AutomationProperties.Name="上移选中规则"/>
+                        <ui:Button Content="下移"
+                                   Command="{Binding MoveDownCommand}"
+                                   Appearance="Secondary"
+                                   Icon="{ui:SymbolIcon ArrowDown24}"
+                                   Margin="0,0,8,0"
+                                   AutomationProperties.Name="下移选中规则"/>
+                        <ui:Button Content="删除"
+                                   Command="{Binding DeleteRuleCommand}"
+                                   Appearance="Danger"
+                                   Icon="{ui:SymbolIcon Delete24}"
+                                   AutomationProperties.Name="删除选中规则"/>
+                    </StackPanel>
+                </Grid>
+
+                <Separator Grid.Row="1" Margin="0,16"/>
+
+                <DataGrid Grid.Row="2"
+                          AutoGenerateColumns="False"
+                          ItemsSource="{Binding Rules, Mode=OneWay}"
+                          SelectedItem="{Binding SelectedRule}"
+                          CanUserAddRows="False"
+                          GridLinesVisibility="None"
+                          VirtualizingStackPanel.IsVirtualizing="True"
+                          VirtualizingStackPanel.VirtualizationMode="Recycling">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="顺序" Binding="{Binding Priority, Mode=OneWay}" Width="80"/>
+                        <DataGridTextColumn Header="类型" Binding="{Binding TargetType, Mode=OneWay}" Width="120"/>
+                        <DataGridTextColumn Header="进程名" Binding="{Binding ProcessName, Mode=OneWay}" Width="180"/>
+                        <DataGridTextColumn Header="目录" Binding="{Binding DirectoryPath, Mode=OneWay}" Width="*"/>
+                        <DataGridCheckBoxColumn Header="纯净" Binding="{Binding IsCleanMode}" Width="80"/>
+                        <DataGridCheckBoxColumn Header="启用" Binding="{Binding IsEnabled}" Width="90"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </ui:Card>
+    </StackPanel>
+</UserControl>

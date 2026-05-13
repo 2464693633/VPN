@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ProxyManager.Core\ProxyManager.Core.csproj" />
+    <ProjectReference Include="..\ProxyManager.SingBoxClient\ProxyManager.SingBoxClient.csproj" />
+    <ProjectReference Include="..\ProxyManager.Modules.Dashboard\ProxyManager.Modules.Dashboard.csproj" />
+    <ProjectReference Include="..\ProxyManager.Modules.Proxies\ProxyManager.Modules.Proxies.csproj" />
+    <ProjectReference Include="..\ProxyManager.Modules.Rules\ProxyManager.Modules.Rules.csproj" />
+    <ProjectReference Include="..\ProxyManager.Modules.Settings\ProxyManager.Modules.Settings.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\ProxyManager.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MaterialDesignThemes" Version="5.3.2" />
+    <PackageReference Include="Prism.DryIoc" Version="9.0.537" />
+    <PackageReference Include="WPF-UI" Version="3.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\tools\sing-box\sing-box.exe" Link="tools\sing-box\sing-box.exe" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\tools\sing-box\wintun.dll" Link="tools\sing-box\wintun.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\ProxyManager.ico" />
+  </ItemGroup>
+
+</Project>

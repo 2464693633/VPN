@@ -1,0 +1,26 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+.claude/
+*.user
+*.suo
+*.log
+*.tmp
+*.cache
+
+# Runtime-generated files
+runtime/*
+!runtime/.gitkeep
+
+# Local tool download archives
+tools/**/*.zip
+tools/**/*.exe
+tools/**/*.dll
+tools/**/extract/
+tools/**/wintun-extract/
+
+# Release artifacts
+artifacts/
+Output/
